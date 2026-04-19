@@ -10,12 +10,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No domains provided" }, { status: 400 });
     }
 
-    const cleaned = domains
+    const cleaned: string[] = domains
       .map((x: unknown) => String(x || "").trim())
       .filter(Boolean)
       .slice(0, 50);
 
-    const results = await Promise.all(cleaned.map((domain) => checkDomain(domain)));
+    const results = await Promise.all(
+      cleaned.map((domain: string) => checkDomain(domain))
+    );
 
     return NextResponse.json({ results });
   } catch (error) {
